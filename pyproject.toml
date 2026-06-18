@@ -1,0 +1,39 @@
+[project]
+name = "commonroad-docker-submission"
+version = "0.1.0"
+description = "Submission system for the CommonRoad motion planning competition"
+authors = [
+    {name = "Youran Wang", email = "youran.wang@tum.de"},
+    {name = "Haoliang Huang", email = "haoliang.huang@tum.de"}
+]
+license = {text = "MIT"}
+requires-python = ">=3.9,<3.12"
+
+dependencies = [
+    "ipykernel >=6.29.5,<7.0.0",
+    "commonroad-io >=2024.3,<2025.0",
+    "commonroad-route-planner ==2024.2.0",
+    "commonroad-drivability-checker ==2024.2",
+    "sumocr >=2024.1,<2025.0",
+    "scipy >=1.11.3,<1.14",
+    "methodtools >=0.4.7,<0.5.0",
+    "imageio >=2.37.0,<3.0.0",
+    "triangle >=20250106,<20250107",
+]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+packages = [
+    { include = "simulation" },
+    { include = "planner" },
+    { include = "commonroad_rp" }
+]
+
+[project.optional-dependencies]
+system = []   # Requires system-wide ffmpeg.
+# Recommended installation:
+#   conda:  conda install -c conda-forge ffmpeg
+#   Ubuntu: sudo apt install ffmpeg

@@ -1,0 +1,30 @@
+// .devcontainer/devcontainer.json
+{
+    "name": "CommonRoad Motion Planning",
+    "build": {
+        "dockerfile": "../.devcontainer/Dockerfile.dev",
+        "context": ".."
+    },
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-python.python",
+                "ms-toolsai.jupyter"
+            ]
+        }
+    },
+    "mounts": [
+        "source=${localWorkspaceFolder}/demo,target=/commonroad/scenarios,type=bind",
+        "source=${localWorkspaceFolder}/solutions,target=/commonroad/solutions,type=bind",
+        "source=${localWorkspaceFolder}/planner,target=/commonroad/planner,type=bind",
+        "source=${localWorkspaceFolder}/simulation,target=/commonroad/simulation,type=bind",
+        "source=${localWorkspaceFolder}/commonroad_rp,target=/commonroad/commonroad_rp,type=bind"
+    ],
+    "runArgs": ["--rm"],
+    "forwardPorts": [8888],
+    "portsAttributes": {
+        "8888": {
+            "label": "Jupyter Notebook"
+        }
+    }
+}

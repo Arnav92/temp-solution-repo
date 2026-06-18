@@ -1,0 +1,15 @@
+# .devcontainer/Dockerfile.dev
+# The organizers thank Siqi Wang for her contribution
+FROM gitlab.lrz.de:5005/tum-cps/commonroad-docker-submission/base:crcomp24
+
+COPY planner /commonroad/planner
+COPY simulation /commonroad/simulation
+COPY commonroad_rp /commonroad/commonroad_rp
+COPY pyproject.toml /commonroad/
+
+WORKDIR /commonroad/
+
+RUN pip install -e . 
+
+# No ENTRYPOINT for dev container to allow flexibility
+CMD ["bash"]
